@@ -1,0 +1,56 @@
+# Tips for adding AliCloud Support to Multi-Cloud-Control
+
+This wiki page will describe the changes necessary to add AliBaba Cloud to MCC.  When I developed MCC, I did not anticipate adding additional providers.  Therefore the provider names are hardcoded into several functions.
+
+To add the new functions to authenticate and communicate with AliCloud, you will need to refer to the [Apache LibCloud docs](https://libcloud.readthedocs.io/en/latest/compute/drivers/aliyun_ecs.html)
+
+This is not necessarily a complete list of all changes, but should be enough to get started.
+
+## Use "alicloud" as reference for AliCloud provider
+
+- In order to be consistent with the current providers, it should be as short as possible and lower-case
+  - current provider names `aws`, `azure`, and `gcp`
+  - I suggest `alicloud` for AliBaba CLoud (I've used this value in describing the changes below).
+
+## The new provider name needs to be added in these locations:
+
+- **module `core.py`** – reads the configuration file and provider credentials
+  - function `config_cred` reads the config file, but only sections with names in the var `expected`
+  - The new provider name must be added to the list in line 117 
+    - `expected = ['aws', 'azure', 'gcp', 'alicloud']`
+- **sample configuration file `config.ini`**
+  - in the `[info]` section, The new provider name must be added to the string on on line 20
+    - providers = aws,azure,gcp,alicloud
+  - an example section for alicloud must be added called `'[alicloud']`
+    - under the new `'[alicloud']` section, alicloud authentication variables should be defined
+    - these variable names must be unique, they are used as dict keys to retrieve the values in `cldcnct.py`
+- **module `cldcnct.py`** - authenticates with each provider & retrieves an object for each instance
+  - This module is multi-threaded, and functions `get_conns` and `get_data` use complicated constructs
+  - First create three new functions
+    - `conn_ali(cred, crid)` - use the format of the other `conn_` functions with the following changes
+      - when defining the driver with `get_driver`, specify the AliCLoud provider from Apache Libcloud 
+      - create a connection object `ali_obj` by using the `driver()` object that specifies
+        - credentials necessary to authenticate with AliCloud based on Apache Libcloud docs
+      - change error messages to specify error with AliCLoud
+    - `nodes_ali(c_obj)` - use the format of one of the other `nodes_` functions
+      - create a nodes object called `ali_nodes`
+    - `adj_nodes_ali(ali_nodes)` - use the format of the other `adj_nodes_` functions
+      - this function normalizes the data, as all providers return node-data in slightly different json formats
+      - these settings must be set - `.cloud`, `.cloud_display`, `private_ip`, `public_ip`
+      - other settings like `.zone`, `.size`, and `.type` are set based on the results returned by `alicloud`
+  - After the function have been created - reference them in the get-connection & get-data functions
+    - Adjust function `get_conns`
+      - Add key,value pair `"alicloud", conn_ali` to the dictionary `cld_svc_map` at the top of the function
+    - Adjust function `get_data`
+      - Add key,value pair `"alicloud", modes_ali` to the dictionary `cld_svc_map` at the top of the function
+- **module `uimode.py`** - controls the persistent UI mode
+  - function `cmd_startstop` includes a dictionary names `cld_lu`
+    - For the stated providers, it defines the number of seconds to wait when stopping an instance
+    - This is necessary on because some providers (azure & aws) response to stop commands before the metadata has changed
+      - This would cause the refreshed instance display to still display `running` after a stop command
+    - Therefore on this providers, it waits a few seconds, the then displays the message listed in the dictionary.
+
+
+
+
+

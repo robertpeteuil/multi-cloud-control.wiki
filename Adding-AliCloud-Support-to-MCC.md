@@ -47,7 +47,7 @@ This is not necessarily a complete list of all changes, but should be enough to 
     - Adjust function `get_conns`
       - Add key,value pair `"alicloud", conn_ali` to the dictionary `cld_svc_map` at the top of the function
     - Adjust function `get_data`
-      - Add key,value pair `"alicloud", modes_ali` to the dictionary `cld_svc_map` at the top of the function
+      - Add key,value pair `"alicloud", nodes_ali` to the dictionary `cld_svc_map` at the top of the function
 - **module `uimode.py`** - controls the persistent UI mode
   - function `cmd_startstop` includes a dictionary names `cld_lu`
     - For the stated providers, it defines the number of seconds to wait when stopping an instance

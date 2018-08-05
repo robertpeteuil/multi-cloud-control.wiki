@@ -29,7 +29,7 @@ This is not necessarily a complete list of all changes, but should be enough to 
 - **module `cldcnct.py`** - authenticates with each provider & retrieves an object for each instance
   - This module is multi-threaded, and functions `get_conns` and `get_data` use complicated constructs
   - First create three new functions
-    - `conn_ali(cred, crid)` - use the format of the other `conn_` functions with the following changes
+    - `conn_ali(cred, crid)` - duplicate  the `conn_aws` function & adjust for alicloud
       - defining the driver with the Apache Libcloud AliCloud Provider  
         - likely `driver = get_driver(Provider.ALIYUN_ECS)`
       - create a connection object `ali_obj` by using the `driver()` object that specifies
@@ -37,9 +37,9 @@ This is not necessarily a complete list of all changes, but should be enough to 
         - use the variable-names defined in config.ini & read them from the `cred` dict
           - in the format `cred['ali_region']` and likewise for `ali_access_key_id` and `access_key_secret`
       - change error messages to specify AliCloud
-    - `nodes_ali(c_obj)` - use the format of one of the other `nodes_` functions
+    - `nodes_ali(c_obj)` -  duplicate  the `nodes_aws` functions & adjust for alicloud
       - create a nodes object called `ali_nodes`
-    - `adj_nodes_ali(ali_nodes)` - use the format of the other `adj_nodes_` functions
+    - `adj_nodes_ali(ali_nodes)` - duplicate  the `adj_nodes_aws` function & adjust for alicloud
       - this function normalizes the data, as all providers return node-data in slightly different json formats
       - these settings must be set - `.cloud`, `.cloud_display`, `private_ip`, `public_ip`
       - other settings like `.zone`, `.size`, and `.type` are set based on the results returned by `alicloud`

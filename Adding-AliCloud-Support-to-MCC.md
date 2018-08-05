@@ -51,9 +51,10 @@ This is not necessarily a complete list of all changes, but should be enough to 
 - **module `uimode.py`** - controls the persistent UI mode
   - function `cmd_startstop` includes a dictionary names `cld_lu`
     - For the stated providers, it defines the number of seconds to wait when stopping an instance
-    - This is necessary on because some providers (azure & aws) response to stop commands before the metadata has changed
-      - This would cause the refreshed instance display to still display `running` after a stop command
-    - Therefore on this providers, it waits a few seconds, the then displays the message listed in the dictionary.
+    - This is necessary because azure & aws respond to stop commands before the metadata has changed
+      - This can cause the refreshed instance data to incorrectly display `running` after a stop command
+      - Therefore, the `cld_lu` dict tell the function
+        - the providers to add a delay after stopping, how many seconds, and what message to display
 
 
 

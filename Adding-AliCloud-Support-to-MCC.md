@@ -32,6 +32,8 @@ This is not necessarily a complete list of all changes, but should be enough to 
       - when defining the driver with `get_driver`, specify the AliCLoud provider from Apache Libcloud 
       - create a connection object `ali_obj` by using the `driver()` object that specifies
         - credentials necessary to authenticate with AliCloud based on Apache Libcloud docs
+        - use the variable-names specific in config.ini & read them from the `cred` dict
+          - in the format `cred['ali_region']` and likewise for `ali_access_key` and `ali_secret`
       - change error messages to specify error with AliCLoud
     - `nodes_ali(c_obj)` - use the format of one of the other `nodes_` functions
       - create a nodes object called `ali_nodes`

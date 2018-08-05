@@ -6,7 +6,7 @@ To add the new functions to authenticate and communicate with AliCloud, you will
 
 This is not necessarily a complete list of all changes, but should be enough to get started.
 
-## Use `alicloud` as needed to reference AliCloud provider in code
+## Use `alicloud` to reference AliCloud provider in code
 
 - The modules & functions use specific provider names as dictionary keys through the code
 - In order to be consistent with the current providers, the AliCloud provider name must be short and lower-case

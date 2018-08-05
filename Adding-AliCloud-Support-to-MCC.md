@@ -10,7 +10,8 @@ This is not necessarily a complete list of all changes, but should be enough to 
 
 - In order to be consistent with the current providers, it should be as short as possible and lower-case
   - current provider names `aws`, `azure`, and `gcp`
-  - I suggest `alicloud` for AliBaba CLoud (I've used this value in describing the changes below).
+  - I suggest `alicloud` for AliBaba CLoud 
+  - I used this value in describing the changes below
 
 ## The new provider name needs to be added in these locations:
 
@@ -19,8 +20,8 @@ This is not necessarily a complete list of all changes, but should be enough to 
   - The new provider name must be added to the list in line 117 
     - `expected = ['aws', 'azure', 'gcp', 'alicloud']`
 - **sample configuration file `config.ini`**
-  - in the `[info]` section, The new provider name must be added to the string on on line 20
-    - providers = aws,azure,gcp,alicloud
+  - in the `[info]` section - the new provider name must be added to the string on on line 20
+    - `providers = aws,azure,gcp,alicloud`
   - an example section for alicloud must be added called `'[alicloud']`
     - under the new `'[alicloud']` section, alicloud authentication variables should be defined
     - these variable names must be unique, they are used as dict keys to retrieve the values in `cldcnct.py`

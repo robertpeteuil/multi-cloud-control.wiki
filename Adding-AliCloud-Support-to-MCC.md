@@ -29,7 +29,7 @@ This is not necessarily a complete list of all changes, but should be enough to 
   - This module is multi-threaded, and functions `get_conns` and `get_data` use complicated constructs
   - First create three new functions
     - `conn_ali(cred, crid)` - use the format of the other `conn_` functions with the following changes
-      - when defining the driver with `get_driver`, specify the AliCLoud provider from Apache Libcloud 
+      - defining the driver with the Apache Libcloud AliCloud Provider  
         - likely `driver = get_driver(Provider.ALIYUN_ECS)`
       - create a connection object `ali_obj` by using the `driver()` object that specifies
         - credentials necessary to authenticate with AliCloud based on Apache Libcloud docs

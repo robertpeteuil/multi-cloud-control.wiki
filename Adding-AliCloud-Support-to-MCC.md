@@ -30,6 +30,7 @@ This is not necessarily a complete list of all changes, but should be enough to 
   - First create three new functions
     - `conn_ali(cred, crid)` - use the format of the other `conn_` functions with the following changes
       - when defining the driver with `get_driver`, specify the AliCLoud provider from Apache Libcloud 
+        - likely `driver = get_driver(Provider.ALIYUN_ECS)`
       - create a connection object `ali_obj` by using the `driver()` object that specifies
         - credentials necessary to authenticate with AliCloud based on Apache Libcloud docs
         - use the variable-names specific in config.ini & read them from the `cred` dict

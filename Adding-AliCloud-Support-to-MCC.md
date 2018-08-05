@@ -24,7 +24,8 @@ This is not necessarily a complete list of all changes, but should be enough to 
     - `providers = aws,azure,gcp,alicloud`
   - an example section for alicloud must be added called `[alicloud]`
     - under the new `[alicloud]` section the new alicloud authentication variables are defined
-    - the new variable names must be unique, they are used as dict keys to retrieve the values from the `cred` dictionary
+    - the new variable names must be unique as they are used as dict keys with the `cred` dictionary
+      - good variable name: `ali_region`, `ali_access_key_id` and `ali_ access_key_secret`
 - **module `cldcnct.py`** - authenticates with each provider & retrieves an object for each instance
   - This module is multi-threaded, and functions `get_conns` and `get_data` use complicated constructs
   - First create three new functions
@@ -33,9 +34,9 @@ This is not necessarily a complete list of all changes, but should be enough to 
         - likely `driver = get_driver(Provider.ALIYUN_ECS)`
       - create a connection object `ali_obj` by using the `driver()` object that specifies
         - credentials necessary to authenticate with AliCloud based on Apache Libcloud docs
-        - use the variable-names specific in config.ini & read them from the `cred` dict
-          - in the format `cred['ali_region']` and likewise for `ali_access_key` and `ali_secret`
-      - change error messages to specify error with AliCLoud
+        - use the variable-names defined in config.ini & read them from the `cred` dict
+          - in the format `cred['ali_region']` and likewise for `ali_access_key_id` and `access_key_secret`
+      - change error messages to specify AliCloud
     - `nodes_ali(c_obj)` - use the format of one of the other `nodes_` functions
       - create a nodes object called `ali_nodes`
     - `adj_nodes_ali(ali_nodes)` - use the format of the other `adj_nodes_` functions

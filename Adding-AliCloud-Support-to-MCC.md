@@ -6,12 +6,12 @@ To add the new functions to authenticate and communicate with AliCloud, you will
 
 This is not necessarily a complete list of all changes, but should be enough to get started.
 
-## Use "alicloud" as reference for AliCloud provider
+## Use `alicloud` as needed to reference AliCloud provider in code
 
-- In order to be consistent with the current providers, it should be as short as possible and lower-case
+- The modules & functions use specific provider names as dictionary keys through the code
+- In order to be consistent with the current providers, the AliCloud provider name must be short and lower-case
   - current provider names `aws`, `azure`, and `gcp`
-  - I suggest `alicloud` for AliBaba CLoud 
-  - I used this value in describing the changes below
+  - I suggest `alicloud` (this is used in the examples below)
 
 ## The new provider name needs to be added in these locations:
 

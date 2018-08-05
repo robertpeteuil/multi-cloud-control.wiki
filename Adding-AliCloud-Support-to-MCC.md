@@ -22,7 +22,7 @@ This is not necessarily a complete list of all changes, but should be enough to 
 - **sample configuration file `config.ini`**
   - in the `[info]` section - the new provider name must be added to the string on on line 20
     - `providers = aws,azure,gcp,alicloud`
-  - an example section for alicloud must be added called `'[alicloud']`
+  - an example section for alicloud must be added called `['alicloud']`
     - under the new `'[alicloud']` section, alicloud authentication variables should be defined
     - these variable names must be unique, they are used as dict keys to retrieve the values in `cldcnct.py`
 - **module `cldcnct.py`** - authenticates with each provider & retrieves an object for each instance

@@ -1,35 +1,28 @@
-# Configuration
+The first time the utility is executed it performs the following tasks:
 
-The first time the utility is executed it performs the following setup
-tasks:
+- Creates a config directory for `mcc` located at **$HOME/.cloud**
+- Copies the sample configuration file, called `config.ini`
+- Displays a message instructing the user to edit `config.ini` and their credentials
 
-- Creates its config directory **{HOME}/.cloud**
-- Copies a sample config.ini file to the new config dir
-- Instructs the user to add their credential information to config.ini
-  - The sample config.ini contains sample configuration data, and extensive comments describing how to add your real data.
+## editing config.ini - mcc's configuration file
 
-Notes while editing the config.ini file:
+`config.ini` is formatted using ini syntax, and is pre-populated with sample credentials and configuration for all supported cloud providers.  While editing the file, it's important to not change variable names (the variable names are on the left side of the \'=\' symbol).
 
-- do not change the names of the keys (titles left of the \'=\' symbol)
-- lines with comments may be deleted (lines beginning with \#)
+It's broken into sections (items with `[]` around them) and entries (items under each section).  There is a section titles `[info]` and additional sections for each cloud provider account.
 
-## config.ini
-
-The `config.ini` file uses basic ini syntax, and includes an `[info]` section and a section for each cloud provider account.
-
-- The `[info]` section contains a single entry that lists the cloud provider accounts that `mcc` will use.
+- The `[info]` section contains a single variable (`providers`) that lists cloud provider accounts.
+- For each item listed in `providers`, the must be a corresponding section of the same name.
 - each provider-account section contains the credentials for that account
 
-### SPECIFY CLOUD PROVIDER ACCOUNTS
+### THE [info] SECTION - specifying accounts
 
-- find the `[info]` section and the `provider` setting
-  - `providers` is a comma-separated list of the cloud provider accounts that `mcc` will use
-- add each cloud-provider-account to the `providers` entry
-  - specify providers using these names: `alicloud`, `aws`, `azure`, `gcp`
-  - only include providers for which you have valid credentials
+- In the `[info]` section find the `providers` variable
+  - `providers` is a comma-separated list of cloud provider accounts to use
+- append an entry to `providers` for each cloud-provider-account to use
+  - provider entries are specified with these names: `alicloud`, `aws`, `azure`, `gcp`
   - do not place spaces after the commas in the `providers` list
   - for example, to use AWS and azure, the entry should be `providers = aws,azure`
-- multiple account per provider is supported and explained after the example below
+  - only include providers that you intend to use with `mcc` 
 
 ``` .ini
 [info]
@@ -41,7 +34,7 @@ providers = aws,azure
 providers = alicloud,aws,azure,gcp
 ```
 
-- multiple accounts for a provider is specified by adding a second entry to `providers`
+- multiple accounts per provider is specified by adding a second entry to `providers`
   - begin the second entry with the provider name: `alicloud`, `aws`, `azure`, `gcp`
   - end it with a numeric suffix
   - example: `aws2` specifies a 2nd AWS account
@@ -53,10 +46,10 @@ providers = alicloud,aws,azure,gcp
 # Example specifying two aws accounts and one azure account:
 providers = aws,aws2,azure
 ```
-### CLOUD-PROVIDER-ACCOUNT CREDENTIALS
+### THE PROVIDER SECTIONS - specifying account credentials
 
-- each entry in the `providers` setting must have a section of the same name that contains the authentication credentials for that provider account
-- the settings required for each provider are described in the "PROVIDER SPECIFIC CREDENTIAL INFORMATION" section below
+- each entry in `providers` must have a corresponding section of the same name containing the credentials for that account
+- the settings required for each provider are described in the "PROVIDER SPECIFIC CREDENTIAL INFORMATION" section
 
 Basic example of an aws account listed in `providers` and a corresponding credentials section
 
@@ -70,7 +63,10 @@ aws_secret_access_key = CHVsdhV+YgBEjJuZsJNstLGgRY43kZggNHQEh/JK
 aws_default_region = us-west-1
 ```
 
-More advanced example: two aws accounts and azure listed in `providers` and a corresponding credentials sections for each.  (note: in this example, the aws accounts use the same credentials, but specify different regions.)
+More advanced example: 
+- two aws accounts and azure listed in `providers` 
+- corresponding credentials sections for each
+- note: in this example, the aws accounts specify different regions but use the same credentials
 
 ``` .ini
 [info]
@@ -113,7 +109,7 @@ ali_access_key_secret = CHVsdhV+YgBEjJuZsJNstLGgRY43kZggNHQ
 
 specifies your AWS security credentials and default datacenter region. [Information on AWS Credentials](http://docs.aws.amazon.com/cli/latest/userguide/cli-chap-getting-set-up.html)
 
-``` {.sourceCode .ini}
+``` .ini
 # [aws] SECTION REQUIRED if aws is listed in providers
 
 [aws]

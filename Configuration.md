@@ -1,8 +1,8 @@
 The first time the utility is executed it performs the following tasks:
 
 - Creates a config directory for `mcc` located at **$HOME/.cloud**
-- Copies the sample configuration file, called `config.ini`
-- Displays a message instructing the user to edit `config.ini` and their credentials
+- Copies a sample configuration file, `config.ini`, to the new dir
+- Displays a message instructing the user to edit `config.ini`
 
 ## editing config.ini - mcc's configuration file
 

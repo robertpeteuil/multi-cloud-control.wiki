@@ -166,7 +166,7 @@ The first time the program is run when using Application Authentication:
 - copy the code from the web browser and paste it into the terminal session
 - GCP will then authenticate `mcc`, and normal execution will continue
 
-`[gcp]` credentials required when using Application Authentication
+Credentials required when using Application Authentication
 
 ``` .ini
 # [gcp] SECTION REQUIRED if gcp is listed in providers

@@ -1,6 +1,6 @@
 The first time the utility is executed it performs the following tasks:
 
-- Creates a config directory for `mcc` located at **$HOME/.cloud**
+- Creates a config directory located at **$HOME/.cloud**
 - Copies a sample configuration file, `config.ini`, to the new dir
 - Displays a message instructing the user to edit `config.ini`
 
@@ -145,7 +145,7 @@ GCP supports two authentication types, Service-Account and Application [Informat
 
 #### `[gcp]` Service Account authentication
 
-Requires that the service account key (a json file) copied or moved to the `mcc` config dir
+Requires that the service account key (a json file) copied or sym-linked to the `mcc` config dir, **$HOME/.cloud**
 
 ``` .ini
 # [gcp] SECTION REQUIRED if gcp is listed in providers

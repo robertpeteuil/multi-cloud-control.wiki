@@ -11,8 +11,10 @@ The first time the utility is executed it performs the following tasks:
 It's broken into sections (items with `[]` around them) and entries (items under each section).  There is a section titles `[info]` and additional sections for each cloud provider account.
 
 - The `[info]` section contains a single variable (`providers`) that lists cloud provider accounts.
-- For each item listed in `providers`, the must be a corresponding section of the same name.
-- each provider-account section contains the credentials for that account
+  - This is described in the INFO SECTION on this page
+- For each account listed in `providers`, there must be a corresponding section of the same name.
+  - The section of the same name contains the credentials for the account.
+  - This is described in the PROVIDER SECTION on this page
 
 ### THE [info] SECTION - specifying accounts
 

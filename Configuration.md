@@ -6,14 +6,15 @@ The first time the utility is executed it performs the following tasks:
 
 ## editing config.ini - mcc's configuration file
 
-`config.ini` is formatted using ini syntax, and is pre-populated with sample credentials and configuration for all supported cloud providers.  While editing the file, it's important to not change variable names (the variable names are on the left side of the \'=\' symbol).
+`config.ini` is formatted using ini syntax, and is pre-populated with sample credentials and configuration for all supported cloud providers.  While editing the file, it's important to not change variable names (the left side of the \'=\' symbol).
 
-It's broken into sections (items with `[]` around them) and entries (items under each section).  There is a section titles `[info]` and additional sections for each cloud provider account.
-
-- The `[info]` section contains a single variable (`providers`) that lists cloud provider accounts.
+Config file overview:
+- It's broken into sections and each sectio name has `[]` around it.
+- There is always a section titled `[info]`
+  - It contains a single variable, `providers` that lists cloud provider accounts.
   - This is described in the INFO SECTION on this page
 - For each account listed in `providers`, there must be a corresponding section of the same name.
-  - The section of the same name contains the credentials for the account.
+  - Each of these sections contains the credentials for the account.
   - This is described in the PROVIDER SECTION on this page
 
 ### THE [info] SECTION - specifying accounts

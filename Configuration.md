@@ -13,19 +13,17 @@ Config file overview:
 - There is always a section titled `[info]`
   - It contains a single variable, `providers` that lists cloud provider accounts.
   - This is described in the INFO SECTION on this page
-- For each account listed in `providers`, there must be a corresponding section of the same name.
-  - Each of these sections contains the credentials for the account.
+- Each account listed in `providers` must have a corresponding section of the same name.
+  - Each of these sections contains credentials for the named account.
   - This is described in the PROVIDER SECTION on this page
 
 ### THE [info] SECTION - specifying accounts
 
-- In the `[info]` section find the `providers` variable
-  - `providers` is a comma-separated list of cloud provider accounts to use
-- append an entry to `providers` for each cloud-provider-account to use
-  - provider entries are specified with these names: `alicloud`, `aws`, `azure`, `gcp`
-  - do not place spaces after the commas in the `providers` list
-  - for example, to use AWS and azure, the entry should be `providers = aws,azure`
-  - only include providers that you intend to use with `mcc` 
+- The `[info]` section contains the `providers` variable
+  - `providers` is a comma-separated list of cloud provider accounts
+- Include an entry in `providers` for each cloud-provider-account to use
+  - provider entries must be specified with these names: `alicloud`, `aws`, `azure`, `gcp`
+  - do not use spaces after commas
 
 ``` .ini
 [info]
@@ -38,10 +36,9 @@ providers = alicloud,aws,azure,gcp
 ```
 
 - multiple accounts per provider is specified by adding a second entry to `providers`
-  - begin the second entry with the provider name: `alicloud`, `aws`, `azure`, `gcp`
-  - end it with a numeric suffix
-  - example: `aws2` specifies a 2nd AWS account
-  - only include the provider name followed by numbers - otherwise it will fail to be recognized
+  - Additional accounts for a provider can be defined by appending a numeric suffix to the provider name
+    - for example: `aws2` specifies a 2nd AWS account
+  - only include provider name and numeric suffixes, otherwise it the credentials will not be recognized
 
 ``` .ini
 [info]
@@ -52,7 +49,8 @@ providers = aws,aws2,azure
 ### THE PROVIDER SECTIONS - specifying account credentials
 
 - each entry in `providers` must have a corresponding section of the same name containing the credentials for that account
-- the settings required for each provider are described in the "PROVIDER SPECIFIC CREDENTIAL INFORMATION" section
+- the specific credential variables required for each provider vary
+- they are listed in the example file and described below in "PROVIDER SPECIFIC CREDENTIAL INFORMATION"
 
 Basic example of an aws account listed in `providers` and a corresponding credentials section
 
@@ -69,7 +67,7 @@ aws_default_region = us-west-1
 More advanced example: 
 - two aws accounts and azure listed in `providers` 
 - corresponding credentials sections for each
-- note: in this example, the aws accounts specify different regions but use the same credentials
+- this example illustrates configuring mcc to use the same aws credentials in multiple regions
 
 ``` .ini
 [info]

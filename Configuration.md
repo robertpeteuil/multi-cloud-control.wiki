@@ -21,36 +21,39 @@ Config file overview:
 
 - The `[info]` section contains the `providers` variable
   - `providers` is a comma-separated list of cloud provider accounts
-- Include an entry in `providers` for each cloud-provider-account to use
-  - provider entries must be specified with these names: `alicloud`, `aws`, `azure`, `gcp`
-  - do not use spaces after commas
+- Include an entry in `providers` for each cloud-provider-account
+  - provider entries are specified using these values: `alicloud`, `aws`, `azure`, `gcp`
+  - do not include spaces after commas
 
 ``` .ini
 [info]
 
-# Example specifying aws account and azure account:
+# Example with aws account and azure account:
 providers = aws,azure
 
-# Example that specifies an account for all supported providers:
+# Example with accounts for all supported providers:
 providers = alicloud,aws,azure,gcp
 ```
 
-- multiple accounts per provider is specified by adding a second entry to `providers`
-  - Additional accounts for a provider can be defined by appending a numeric suffix to the provider name
-    - for example: `aws2` specifies a 2nd AWS account
-  - only include provider name and numeric suffixes, otherwise it the credentials will not be recognized
+- specifying multiple accounts per provider
+  - appending a numeric suffix to the provider name specified in `providers`
+    - example: `aws2` specifies 2nd AWS account
+  - only use defined provider names and numeric suffixes 
 
 ``` .ini
 [info]
 
-# Example specifying two aws accounts and one azure account:
+# Example specifying two AWS accounts and one Azure account:
 providers = aws,aws2,azure
 ```
 ### THE PROVIDER SECTIONS - specifying account credentials
 
-- each entry in `providers` must have a corresponding section of the same name containing the credentials for that account
-- the specific credential variables required for each provider vary
-- they are listed in the example file and described below in "PROVIDER SPECIFIC CREDENTIAL INFORMATION"
+- each entry in `providers` must have a corresponding section with the same name
+- corresponding sections contain credentials for each account
+- credential variable names differ by provider, described in
+  - section below "PROVIDER SPECIFIC CREDENTIAL INFORMATION"
+  - example sections in example config.ini
+
 
 Basic example of an aws account listed in `providers` and a corresponding credentials section
 
@@ -65,9 +68,9 @@ aws_default_region = us-west-1
 ```
 
 More advanced example: 
-- two aws accounts and azure listed in `providers` 
+- two AWS accounts and one Azure account listed in `providers` 
 - corresponding credentials sections for each
-- this example illustrates configuring mcc to use the same aws credentials in multiple regions
+  - common configuration for using AWS in multiple regions (with same credentials)
 
 ``` .ini
 [info]
@@ -136,15 +139,13 @@ az_app_sec = 22918C9e1cCC7665a+b3e4052f942630aE979CF68/v=
 
 ### `[gcp]`
 
-GCP supports two authentication types, Service-Account and Application [Information on Setting up Service Account Authentication](https://cloud.google.com/compute/docs/access/create-enable-service-accounts-for-instances)
+GCP supports two authentication types: Service-Account and Application 
+- Service Account authentication is the default
+- Specify "Application" authentication by using the optional variable `gcp_auth_type` and the value `A`
 
-- Service Account authentication is the default method if not specified
-- The authentication type is specified with `gcp_auth_type` and setting to `S` or `A`
-- The parameters required for each authentication type are described below
+#### `[gcp]` Service Account authentication - [Setting up Service Account Authentication](https://cloud.google.com/compute/docs/access/create-enable-service-accounts-for-instances)
 
-#### `[gcp]` Service Account authentication
-
-Requires that the service account key (a json file) copied or sym-linked to the `mcc` config dir, **$HOME/.cloud**
+The "service account key" specified in gcp_pem_file must be copied or linked to the config dir **$HOME/.cloud**
 
 ``` .ini
 # [gcp] SECTION REQUIRED if gcp is listed in providers
@@ -152,7 +153,6 @@ Requires that the service account key (a json file) copied or sym-linked to the 
 # Service Account Authentication Method (default)
 
 [gcp]
-gcp_auth_type = S   # may be ommited for Service Account Authentication
 gcp_proj_id = sampleproject-634368
 gcp_svc_acct_email = 12345678911-compute@developer.gserviceaccount.com
 gcp_pem_file = SampleProject-72fcfdb29717.json
@@ -160,7 +160,7 @@ gcp_pem_file = SampleProject-72fcfdb29717.json
 
 #### `[gcp]` Application authentication
 
-The first time the program is run when using Application Authentication:
+When using Application Authentication the following occurs during the first execution:
 
 - A URL is displayed in the terminal session
 - this URL must be opened in a web-browser where an access-code is displayed
@@ -175,7 +175,7 @@ Credentials required when using Application Authentication
 # Application Authentication Method
 
 [gcp]
-gcp_auth_type = A
+gcp_auth_type = A   # variable and "A" value required to force Application Authentication
 gcp_proj_id = sampleproject-634368
 gcp_client_id = 12345678911-LZXcWZmyzU3v3qNPPJNEimoKgh9Wruo4.apps.googleusercontent.com
 gcp_client_sec = t4ugvWTocssrVtX448tDEWBW

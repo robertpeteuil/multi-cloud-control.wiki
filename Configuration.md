@@ -10,12 +10,13 @@ The first time the utility is executed it performs the following tasks:
 
 Config file overview:
 - It's broken into sections and each section name is surrounded by `[]`.
-- There is always a section titled `[info]`
-  - It contains a single variable, `providers` that lists cloud provider accounts.
-  - This is described in the INFO SECTION on this page
-- Each account listed in `providers` must have a corresponding section of the same name.
-  - Each of these sections contains credentials for the named account.
-  - This is described in the PROVIDER SECTION on this page
+- There must be a section named `[info]`
+  - This section must contain a variable named `providers`.
+    - `providers` is a comma separated string of cloud provider accounts.
+  - Described in the INFO SECTION on this page
+- There must be a section for each account listed in `providers` with a matching name.
+  - These sections contains credentials for the named provider and account.
+  - Described in the PROVIDER SECTION on this page
 
 ### THE [info] SECTION - specifying accounts
 
@@ -23,7 +24,11 @@ Config file overview:
   - `providers` is a comma-separated list of cloud provider accounts
 - Include an entry in `providers` for each cloud-provider-account
   - provider entries are specified using these values: `alicloud`, `aws`, `azure`, `gcp`
+- to specify additional accounts for a provider, append a numeric suffix to the provider name
+  - example: `aws2` specifies 2nd AWS account
+- syntax rules
   - do not include spaces after commas
+  - only use defined provider names and numeric suffixes 
 
 ``` .ini
 [info]
@@ -31,21 +36,13 @@ Config file overview:
 # Example with aws account and azure account:
 providers = aws,azure
 
-# Example with accounts for all supported providers:
+# Example with one account for each supported providers:
 providers = alicloud,aws,azure,gcp
-```
-
-- specifying multiple accounts per provider
-  - appending a numeric suffix to the provider name specified in `providers`
-    - example: `aws2` specifies 2nd AWS account
-  - only use defined provider names and numeric suffixes 
-
-``` .ini
-[info]
 
 # Example specifying two AWS accounts and one Azure account:
 providers = aws,aws2,azure
 ```
+
 ### THE PROVIDER SECTIONS - specifying account credentials
 
 - each entry in `providers` must have a corresponding section with the same name
@@ -53,7 +50,6 @@ providers = aws,aws2,azure
 - credential variable names differ by provider, described in
   - section below "PROVIDER SPECIFIC CREDENTIAL INFORMATION"
   - example sections in example config.ini
-
 
 Basic example of an aws account listed in `providers` and a corresponding credentials section
 

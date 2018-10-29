@@ -24,9 +24,9 @@ Config file overview:
   - `providers` is a comma-separated list of cloud provider accounts
 - Include an entry in `providers` for each cloud-provider-account
   - provider entries are specified using these values: `alicloud`, `aws`, `azure`, `gcp`
-- to specify additional accounts for a provider, append a numeric suffix to the provider name
+- Specify additional accounts for a provider by appending a numeric suffix to the provider name
   - example: `aws2` specifies 2nd AWS account
-- syntax rules
+- Syntax
   - do not include spaces after commas
   - only use defined provider names and numeric suffixes 
 

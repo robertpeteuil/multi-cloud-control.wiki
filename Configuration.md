@@ -9,7 +9,7 @@ The first time the utility is executed it performs the following tasks:
 `config.ini` is formatted using ini syntax, and is pre-populated with sample credentials and configuration for all supported cloud providers.  While editing the file, it's important to not change variable names (the left side of the \'=\' symbol).
 
 Config file overview:
-- It's broken into sections and each sectio name has `[]` around it.
+- It's broken into sections and each section name is surrounded by `[]`.
 - There is always a section titled `[info]`
   - It contains a single variable, `providers` that lists cloud provider accounts.
   - This is described in the INFO SECTION on this page

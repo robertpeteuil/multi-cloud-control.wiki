@@ -137,7 +137,7 @@ az_app_sec = 22918C9e1cCC7665a+b3e4052f942630aE979CF68/v=
 
 GCP supports two authentication types: Service-Account and Application 
 - Service Account authentication is the default
-- Specify "Application" authentication by using the optional variable `gcp_auth_type` and the value `A`
+- Specify "Application" authentication by adding `gcp_auth_type = A`
 
 #### `[gcp]` Service Account authentication - [Setting up Service Account Authentication](https://cloud.google.com/compute/docs/access/create-enable-service-accounts-for-instances)
 
